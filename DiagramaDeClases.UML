@@ -1,0 +1,88 @@
+@startuml
+object Productora{
+asistentes
+bandas
+--
+agregarAistentes(unAsistente)
+agregarBandas(unaBanda)
+todasLasEntradas()
+entradasVendidas()
+calcularGananciaTotal()
+entradasDeBanda(Banda)
+bandaMasPopular
+bonificarVips()
+}
+Productora --> Banda
+Productora --> Asistente
+
+
+class Banda{
+nombre
+canon
+--
+popularidad()
+gastoExtra()
+presupuesto()
+}
+
+class Rockera{
+solosDeGuitarra
+--
+popularidad()
+gastoExtra()
+}
+class Trapera{
+hielo
+--
+popularidad()
+}
+class Indie{
+cantidadDeInstrumentos
+--
+gastoExtra()
+popularidad()
+}
+Rockera --|> Banda
+Trapera --|> Banda
+Indie --|> Banda
+
+class Abono{
+--
+montoAPagar(entrada,productora)
+bonificar()
+}
+
+class Fan{
+--
+montoAPagar(entrada,productora)
+}
+class Vip{
+pocentajeDescuento
+--
+montoAPagar(entrada,productora)
+bonificar()
+}
+Vip ..|> Abono
+Fan ..|> Abono
+
+class Entrada{
+banda
+fecha
+precioBase
+--
+precioFinal(productora)
+}
+
+class Asistente{
+tipoDeAbono
+historialDeEntradas
+dineroDisponible
+--
+comprarEntrada(banda,fecha,productora)
+entradasAnioAnterior(anioActual)
+}
+
+Asistente --> Abono
+Asistente --> Entrada
+
+@enduml
